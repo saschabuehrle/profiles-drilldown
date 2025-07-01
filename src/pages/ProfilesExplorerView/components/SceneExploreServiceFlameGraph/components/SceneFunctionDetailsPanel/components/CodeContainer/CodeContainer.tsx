@@ -9,11 +9,12 @@ import { Code } from './ui/Code';
 
 type CodeContainerProps = {
   dataSourceUid: string;
+  serviceName: string;
   functionDetails: FunctionDetails;
 };
 
-export function CodeContainer({ dataSourceUid, functionDetails }: CodeContainerProps) {
-  const { data, actions } = useCodeContainer(dataSourceUid, functionDetails);
+export function CodeContainer({ dataSourceUid, functionDetails, serviceName }: CodeContainerProps) {
+  const { data, actions } = useCodeContainer(dataSourceUid, serviceName, functionDetails);
 
   if (data.fetchError && (data.fetchError as HttpClientError)?.response?.status !== 404) {
     displayError(data.fetchError, ['Failed to fetch file information!', (data.fetchError as Error).message]);

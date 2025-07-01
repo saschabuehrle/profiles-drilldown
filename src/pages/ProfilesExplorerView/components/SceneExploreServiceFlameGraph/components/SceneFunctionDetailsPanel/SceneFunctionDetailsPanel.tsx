@@ -11,6 +11,7 @@ import React, { useMemo, useState } from 'react';
 
 import { useBuildPyroscopeQuery } from '../../../../domain/useBuildPyroscopeQuery';
 import { ProfilesDataSourceVariable } from '../../../../domain/variables/ProfilesDataSourceVariable';
+import { ServiceNameVariable } from '../../../../domain/variables/ServiceNameVariable/ServiceNameVariable';
 import { CodeContainer } from './components/CodeContainer/CodeContainer';
 import { GitHubRepository } from './components/GitHubRepository';
 import { formatFileName } from './domain/formatFileName';
@@ -37,6 +38,7 @@ export class SceneFunctionDetailsPanel extends SceneObjectBase<SceneFunctionDeta
   useSceneFunctionDetailsPanel = (stackTrace: StackTrace, timeRange: TimeRange): DomainHookReturnValue => {
     const dataSourceUid = sceneGraph.findByKeyAndType(this, 'dataSource', ProfilesDataSourceVariable).useState()
       .value as string;
+    const { value: serviceName } = sceneGraph.findByKeyAndType(this, 'serviceName', ServiceNameVariable).useState();
     const query = useBuildPyroscopeQuery(this, 'filters');
 
     const {
@@ -86,6 +88,7 @@ export class SceneFunctionDetailsPanel extends SceneObjectBase<SceneFunctionDeta
         isGitHubSupported,
         shouldDisplayGitHubBanner,
         dataSourceUid,
+        serviceName,
       },
       actions: {
         selectCommit(selectedCommit: CommitWithSamples) {
@@ -231,7 +234,11 @@ export class SceneFunctionDetailsPanel extends SceneObjectBase<SceneFunctionDeta
             </div>
           </div>
 
-          <CodeContainer dataSourceUid={data.dataSourceUid} functionDetails={data.functionDetails} />
+          <CodeContainer
+            dataSourceUid={data.dataSourceUid}
+            serviceName={data.serviceName}
+            functionDetails={data.functionDetails}
+          />
         </div>
       </Panel>
     );

@@ -19,7 +19,7 @@ export type Function = {
 export type Location = {
   id: string;
   mappingId: string;
-  line: Line[];
+  line: Line[] | undefined;
 };
 
 export type Line = {
