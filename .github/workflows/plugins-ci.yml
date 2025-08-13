@@ -31,7 +31,7 @@ jobs:
       argo-workflow-slack-channel: '#proj-profilesdrilldown-cd'
 
       # Add the git head ref sha to the plugin version as suffix (`+abcdef`). This is required for CD builds.
-      plugin-version-suffix: ${{ github.event_name == 'push' && github.sha || github.event.pull_request.head.sha }}
+      plugin-version-suffix: ${{ github.event_name == 'push' && github.event.pull_request.head.sha || github.sha }}
 
       run-playwright: false
       run-playwright-docker: true
