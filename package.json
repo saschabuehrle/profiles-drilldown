@@ -34,6 +34,9 @@
     "test:ci": "jest --passWithNoTests --maxWorkers 4 --coverage",
     "typecheck": "tsc --noEmit"
   },
+  "resolutions": {
+    "brace-expansion@npm:^2.0.1": "2.0.2"
+  },
   "dependencies": {
     "@bufbuild/protobuf": "^2.2.3",
     "@connectrpc/connect": "^2.0.1",
