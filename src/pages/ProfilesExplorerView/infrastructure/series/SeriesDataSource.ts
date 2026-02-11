@@ -26,11 +26,11 @@ export class SeriesDataSource extends RuntimeDataSource {
     super(PYROSCOPE_SERIES_DATA_SOURCE.type, PYROSCOPE_SERIES_DATA_SOURCE.uid);
   }
 
-  async fetchSeries(dataSourceUid: string, timeRange: TimeRange, variableName?: string) {
+  async fetchSeries(dataSourceUid: string, timeRange: TimeRange, variableName?: string, matchers?: string[]) {
     seriesRepository.setApiClient(DataSourceProxyClientBuilder.build(dataSourceUid, SeriesApiClient));
 
     try {
-      return await seriesRepository.list({ timeRange });
+      return await seriesRepository.list({ timeRange, matchers });
     } catch (error) {
       logger.error(error as Error, {
         info: 'Error while loading Pyroscope series!',
@@ -67,13 +67,24 @@ export class SeriesDataSource extends RuntimeDataSource {
     let dataSourceUid = safeInterpolate(sceneObject, '$dataSource');
     const serviceName = safeInterpolate(sceneObject, '$serviceName');
     const profileMetricId = safeInterpolate(sceneObject, '$profileMetricId');
+    const filters = safeInterpolate(sceneObject, '$filters');
 
     // Fallback to default datasource if interpolation not ready yet
     if (!dataSourceUid) {
       dataSourceUid = ApiClient.selectDefaultDataSource().uid as string;
     }
 
-    const pyroscopeSeries = await this.fetchSeries(dataSourceUid, options.range as TimeRange, options.variable?.name);
+    // Build matchers array from filters
+    // Filters are in format: foo="bar",baz!="qux"
+    // Matchers need to be: ["{foo=\"bar\",baz!=\"qux\"}"]
+    const matchers = filters ? [`{${filters}}`] : undefined;
+
+    const pyroscopeSeries = await this.fetchSeries(
+      dataSourceUid,
+      options.range as TimeRange,
+      options.variable?.name,
+      matchers
+    );
 
     switch (query) {
       // queries that depend only on the selected data source

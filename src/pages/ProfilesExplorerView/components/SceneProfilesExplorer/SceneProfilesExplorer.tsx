@@ -361,13 +361,8 @@ export class SceneProfilesExplorer extends SceneObjectBase<SceneProfilesExplorer
     sceneGraph.findByKeyAndType(this, 'panel-type-switcher', ScenePanelTypeSwitcher).reset();
     this.resetSpanSelector();
 
-    // preserve existing filters only when switching to "Labels", "Flame graph" or "Diff flame graph"
-    // if not, they will be added to the queries without any notice on the UI
-    if (
-      ![ExplorationType.LABELS, ExplorationType.FLAME_GRAPH, ExplorationType.DIFF_FLAME_GRAPH].includes(
-        nextExplorationType as ExplorationType
-      )
-    ) {
+    // preserve existing filters for all views except Favorites (which doesn't display/use them)
+    if (nextExplorationType === ExplorationType.FAVORITES) {
       sceneGraph.findByKeyAndType(this, 'filters', FiltersVariable).reset();
     }
   }

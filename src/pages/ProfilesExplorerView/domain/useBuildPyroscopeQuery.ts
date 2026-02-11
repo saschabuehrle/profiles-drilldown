@@ -1,6 +1,7 @@
 import { sceneGraph, SceneObject } from '@grafana/scenes';
 import { useMemo } from 'react';
 
+import { SceneProfilesExplorer, ExplorationType } from '../components/SceneProfilesExplorer/SceneProfilesExplorer';
 import { FiltersVariable } from './variables/FiltersVariable/FiltersVariable';
 import { ProfileMetricVariable } from './variables/ProfileMetricVariable';
 import { ServiceNameVariable } from './variables/ServiceNameVariable/ServiceNameVariable';
@@ -16,8 +17,25 @@ export function useBuildPyroscopeQuery(sceneObject: SceneObject, filterKey: stri
 
   const { filterExpression } = sceneGraph.findByKeyAndType(sceneObject, filterKey, FiltersVariable).useState();
 
-  return useMemo(
-    () => `${profileMetricId}{service_name="${serviceName}",${filterExpression}}`,
-    [filterExpression, profileMetricId, serviceName]
-  );
+  // Get the current exploration type to determine if we should include service_name
+  const { explorationType } = sceneGraph
+    .findByKeyAndType(sceneObject, 'profiles-explorer', SceneProfilesExplorer)
+    .useState();
+
+  // Only include service_name filter for views that have a single service selected
+  // For "all", "profiles", and "favorites" views, we want to query across all services
+  const shouldIncludeServiceName =
+    explorationType === ExplorationType.LABELS ||
+    explorationType === ExplorationType.FLAME_GRAPH ||
+    explorationType === ExplorationType.DIFF_FLAME_GRAPH;
+
+  return useMemo(() => {
+    if (shouldIncludeServiceName && serviceName) {
+      return `${profileMetricId}{service_name="${serviceName}",${filterExpression}}`;
+    }
+    // For "all" and "profiles" views, don't constrain to a single service
+    return filterExpression
+      ? `${profileMetricId}{${filterExpression}}`
+      : `${profileMetricId}{}`;
+  }, [filterExpression, profileMetricId, serviceName, shouldIncludeServiceName]);
 }
