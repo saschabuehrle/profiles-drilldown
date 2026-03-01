@@ -19,7 +19,7 @@ services:
       GF_FEATURE_TOGGLES_ENABLE: metricsFromProfiles
 
   qdrant:
-    image: qdrant/qdrant@sha256:0fb8897412abc81d1c0430a899b9a81eb8328aa634e7242d1bc804c1fe8fe863
+    image: qdrant/qdrant@sha256:f1c7272cdac52b38c1a0e89313922d940ba50afd90d593a1605dbbc214e66ffb
     volumes:
       - qdrant-storage:/qdrant/storage
 
