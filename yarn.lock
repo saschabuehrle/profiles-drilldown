@@ -2561,7 +2561,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@playwright/test@npm:^1.58.0":
+"@playwright/test@npm:1.58.2":
   version: 1.58.2
   resolution: "@playwright/test@npm:1.58.2"
   dependencies:
@@ -11652,7 +11652,7 @@ __metadata:
     "@grafana/schema": "npm:12.3.0"
     "@grafana/tsconfig": "npm:2.0.1"
     "@grafana/ui": "npm:12.3.0"
-    "@playwright/test": "npm:^1.58.0"
+    "@playwright/test": "npm:1.58.2"
     "@react-aria/utils": "npm:^3.25.3"
     "@stylistic/eslint-plugin-ts": "npm:2.13.0"
     "@swc/core": "npm:1.10.1"
@@ -11713,7 +11713,7 @@ __metadata:
     react-router-dom: "npm:^6.30.3"
     replace-in-file-webpack-plugin: "npm:1.0.6"
     rxjs: "npm:7.8.2"
-    sass: "npm:^1.97.3"
+    sass: "npm:1.97.3"
     sass-loader: "npm:13.3.1"
     style-loader: "npm:3.3.3"
     swc-loader: "npm:0.2.6"
@@ -12985,7 +12985,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"sass@npm:^1.97.3":
+"sass@npm:1.97.3":
   version: 1.97.3
   resolution: "sass@npm:1.97.3"
   dependencies:
